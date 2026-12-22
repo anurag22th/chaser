@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chaser</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="fonts/Cinzel.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- The braid shapes are drawn by app.js from the data attributes. -->
+  <div class="frame" aria-hidden="true"></div>
+
+  <main>
+    <header>
+      <svg class="braid" data-loops="4" data-tail="70" aria-hidden="true"></svg>
+      <h1>Chaser</h1>
+      <svg class="braid under" data-loops="4" data-tail="70" aria-hidden="true"></svg>
+    </header>
+
+    <form id="search" autocomplete="off">
+      <svg class="braid side left" data-loops="2" data-tail="8" aria-hidden="true"></svg>
+      <div class="bezel">
+        <input id="words" type="text" aria-label="Words to rearrange, up to five"
+               placeholder="Type up to 5 words" spellcheck="false" autocapitalize="off">
+        <span id="count" aria-live="polite">0/5</span>
+      </div>
+      <button type="submit" disabled>Seek</button>
+      <svg class="braid side right" data-loops="2" data-tail="8" aria-hidden="true"></svg>
+    </form>
+
+    <p id="message" role="status">Loading words…</p>
+    <ul id="results" aria-live="polite"></ul>
+  </main>
+
+  <script src="anagram.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

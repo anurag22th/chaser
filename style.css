@@ -1,0 +1,281 @@
+@font-face {
+  font-family: "Cinzel";
+  src: url("fonts/Cinzel.ttf") format("truetype");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  --black: #000;
+  --gold: #c9a23f;
+  --deep: #7d6224;
+  --pale: #e6d08a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--black);
+  color: var(--pale);
+  font-family: "Cinzel", Georgia, serif;
+}
+
+/* A single line of running stitch around the page. */
+.frame {
+  position: fixed;
+  inset: 12px;
+  border: 1px dashed var(--deep);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(640px, 100% - 3rem);
+  margin: 0 auto;
+  padding: 12vh 0 3rem;
+}
+
+/* ---- Name and braid ---- */
+
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(430px, 100%);
+  margin-bottom: 3.5rem;
+}
+
+h1 {
+  margin: 1.1rem 0;
+  font-size: clamp(2.2rem, 10vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-shadow: 0 1px 0 #3d2f0c;
+}
+
+.braid {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.braid.under {
+  transform: scaleY(-1);
+}
+
+.braid .cord {
+  stroke: var(--gold);
+  stroke-width: 3.4;
+}
+
+.braid .twist {
+  stroke: #4d3a0d;
+  stroke-width: 3.4;
+  stroke-dasharray: 1 3;
+  stroke-linecap: butt;
+}
+
+.braid .glint {
+  stroke: #fff3c4;
+  stroke-width: 2.4;
+  stroke-dasharray: 60 940;
+  opacity: 0;
+}
+
+.searching .braid .glint {
+  opacity: 1;
+  animation: glint 0.9s linear infinite;
+}
+
+@keyframes glint {
+  from {
+    stroke-dashoffset: 60;
+  }
+  to {
+    stroke-dashoffset: -940;
+  }
+}
+
+/* ---- Search bar ---- */
+
+form {
+  position: relative;
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.braid.side {
+  position: absolute;
+  top: 50%;
+  width: 76px;
+}
+
+.side.left {
+  right: 100%;
+  margin-right: -14px;
+  transform: translateY(-50%) rotate(-90deg);
+}
+
+.side.right {
+  left: 100%;
+  margin-left: -14px;
+  transform: translateY(-50%) rotate(90deg);
+}
+
+/* Black plate edged with a gold cord and an inner stitch. */
+.bezel,
+form button,
+li button {
+  border: 1px solid var(--deep);
+  outline: 1px dashed var(--deep);
+  outline-offset: -5px;
+  background: var(--black);
+}
+
+.bezel {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  padding: 0 1.1rem;
+}
+
+.bezel:focus-within {
+  border-color: var(--gold);
+  outline-color: var(--gold);
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  height: 3.5rem;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--pale);
+  font: inherit;
+  font-size: 1.15rem;
+  caret-color: var(--gold);
+}
+
+input::placeholder {
+  color: var(--deep);
+}
+
+#count {
+  flex: none;
+  padding-left: 0.6rem;
+  color: var(--deep);
+  font-size: 0.85rem;
+}
+
+#count.full {
+  color: var(--pale);
+}
+
+form button {
+  padding: 0 1.4rem;
+  color: var(--gold);
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+button:hover:enabled,
+button:focus-visible,
+li button.copied {
+  border-color: var(--gold);
+  outline-color: var(--gold);
+  color: var(--pale);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ---- Results ---- */
+
+#message {
+  min-height: 1.6em;
+  margin: 1.5rem 0;
+  color: var(--deep);
+  text-align: center;
+}
+
+#results {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+  width: 100%;
+  list-style: none;
+}
+
+li {
+  display: grid;
+}
+
+li button {
+  display: grid;
+  place-items: center;
+  min-height: 4.25rem;
+  padding: 0.9rem;
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  text-align: center;
+  color: var(--pale);
+  font-family: inherit;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  cursor: copy;
+}
+
+@media (max-width: 760px) {
+  .braid.side {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  form {
+    flex-direction: column;
+  }
+
+  .bezel {
+    flex: none;
+  }
+
+  form button {
+    min-height: 3rem;
+  }
+
+  li button {
+    font-size: 0.95rem;
+    padding: 0.8rem 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .searching .braid .glint {
+    animation: none;
+    opacity: 0;
+  }
+}
