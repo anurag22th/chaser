@@ -2,8 +2,6 @@
 
 A one-page anagram finder in black and gold braid. Type up to 5 words (30 letters) and get up to 6 anagrams made of familiar words. One-word anagrams are shown first; phrases appear only when there are none. Everything runs in the browser.
 
-"Chaser" is an anagram of "Search".
-
 ## Run locally
 
 The page uses a web worker, so it needs a web server:
